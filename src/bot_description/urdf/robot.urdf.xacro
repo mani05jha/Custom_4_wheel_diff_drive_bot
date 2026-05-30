@@ -1,0 +1,218 @@
+<?xml version="1.0"?>
+<robot name="robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <xacro:include filename="$(find bot_description)/urdf/robot_gazebo.xacro" />
+
+    <xacro:include filename="$(find bot_description)/urdf/robot_ros2_control.xacro" />
+
+    <material name="white">
+        <color rgba="1 1 1 1" />
+    </material>
+
+    <material name="black">
+        <color rgba="0 0 0 1" />
+    </material>
+
+    <material name="red">
+        <color rgba="1 0 0 1" />
+    </material>
+
+    <material name="green">
+        <color rgba="0 1 0 1" />
+    </material>
+
+    <material name="blue">
+        <color rgba="0 0 1 1" />
+    </material>
+
+    <!-- Chassis -->
+
+    <link name="base_footprint" />
+
+    <link name="base_link">
+        <visual>
+            <geometry>
+                <box size="0.4 0.3 0.15" />
+            </geometry>
+            <material name="black" />
+            <origin xyz="0 0 0.075" rpy="0 0 0" />
+        </visual>
+        <collision>
+            <geometry>
+                <box size="0.4 0.3 0.15" />
+            </geometry>
+            <origin xyz="0 0 0.075" rpy="0 0 0" />
+        </collision>
+        <!-- Inertial: mass 1 kg, origin at the box centre (shifted 0.075 m up) -->
+        <inertial>
+            <mass value="1.0" />
+            <origin xyz="0 0 0.075" rpy="0 0 0" />
+            <inertia ixx="0.009375" iyy="0.0152083" izz="0.0208333"
+                ixy="0" ixz="0" iyz="0" />
+        </inertial>
+    </link>
+
+    <joint name="base_joint" type="fixed">
+        <parent link="base_footprint" />
+        <child link="base_link" />
+        <origin xyz="0 0 0.05" rpy="0 0 0" />
+    </joint>
+
+    <!-- Left Wheel -->
+    <!-- Left Front Wheel -->
+
+    <link name="left_front_wheel_link">
+        <visual>
+            <geometry>
+                <cylinder length="0.04" radius="0.05" />
+            </geometry>
+            <material name="blue" />
+            <origin xyz="0 0 0" rpy="1.57 0 0" />
+        </visual>
+        <collision>
+            <geometry>
+                <cylinder length="0.04" radius="0.05" />
+            </geometry>
+            <origin xyz="0 0 0" rpy="1.57 0 0" />
+        </collision>
+        <!-- Wheel mass 0.1 kg, inertia for cylinder aligned with y-axis -->
+        <inertial>
+            <mass value="0.1" />
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <inertia ixx="0.000076" iyy="0.000125" izz="0.000076"
+                ixy="0" ixz="0" iyz="0" />
+        </inertial>
+    </link>
+
+    <joint name="left_front_wheel_joint" type="continuous">
+        <parent link="base_link" />
+        <child link="left_front_wheel_link" />
+        <origin xyz="0.1 0.18 0" rpy="0 0 0" />
+        <axis xyz="0 1 0" />
+    </joint>
+
+    <!-- Left Back Wheel -->
+
+    <link name="left_back_wheel_link">
+        <visual>
+            <geometry>
+                <cylinder length="0.04" radius="0.05" />
+            </geometry>
+            <material name="blue" />
+            <origin xyz="0 0 0" rpy="1.57 0 0" />
+        </visual>
+        <collision>
+            <geometry>
+                <cylinder length="0.04" radius="0.05" />
+            </geometry>
+            <origin xyz="0 0 0" rpy="1.57 0 0" />
+        </collision>
+        <inertial>
+            <mass value="0.1" />
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <inertia ixx="0.000076" iyy="0.000125" izz="0.000076"
+                ixy="0" ixz="0" iyz="0" />
+        </inertial>
+    </link>
+
+    <joint name="left_back_wheel_joint" type="continuous">
+        <parent link="base_link" />
+        <child link="left_back_wheel_link" />
+        <origin xyz="-0.1 0.18 0" rpy="0 0 0" />
+        <axis xyz="0 1 0" />
+    </joint>
+
+    <!-- Right Wheel -->
+    <!-- Right Front Wheel -->
+
+    <link name="right_front_wheel_link">
+        <visual>
+            <geometry>
+                <cylinder length="0.04" radius="0.05" />
+            </geometry>
+            <material name="blue" />
+            <origin xyz="0 0 0" rpy="1.57 0 0" />
+        </visual>
+        <collision>
+            <geometry>
+                <cylinder length="0.04" radius="0.05" />
+            </geometry>
+            <origin xyz="0 0 0" rpy="1.57 0 0" />
+        </collision>
+        <inertial>
+            <mass value="0.1" />
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <inertia ixx="0.000076" iyy="0.000125" izz="0.000076"
+                ixy="0" ixz="0" iyz="0" />
+        </inertial>
+    </link>
+
+    <joint name="right_front_wheel_joint" type="continuous">
+        <parent link="base_link" />
+        <child link="right_front_wheel_link" />
+        <origin xyz="0.1 -0.18 0" rpy="0 0 0" />
+        <axis xyz="0 1 0" />
+    </joint>
+
+    <!-- Right Back Wheel -->
+
+    <link name="right_back_wheel_link">
+        <visual>
+            <geometry>
+                <cylinder length="0.04" radius="0.05" />
+            </geometry>
+            <material name="blue" />
+            <origin xyz="0 0 0" rpy="1.57 0 0" />
+        </visual>
+        <collision>
+            <geometry>
+                <cylinder length="0.04" radius="0.05" />
+            </geometry>
+            <origin xyz="0 0 0" rpy="1.57 0 0" />
+        </collision>
+        <inertial>
+            <mass value="0.1" />
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <inertia ixx="0.000076" iyy="0.000125" izz="0.000076"
+                ixy="0" ixz="0" iyz="0" />
+        </inertial>
+    </link>
+
+    <joint name="right_back_wheel_joint" type="continuous">
+        <parent link="base_link" />
+        <child link="right_back_wheel_link" />
+        <origin xyz="-0.1 -0.18 0" rpy="0 0 0" />
+        <axis xyz="0 1 0" />
+    </joint>
+
+    <!-- IMU Sensor -->
+
+    <link name="imu_sensor_link">
+        <inertial>
+            <mass value="0.01" />
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <inertia ixx="3.367e-7" iyy="2.167e-7" izz="5.467e-7"
+                ixy="0" ixz="0" iyz="0" />
+        </inertial>
+        <visual>
+            <geometry>
+                <box size="0.016 0.020 0.002" />
+            </geometry>
+            <material name="green" />
+            <origin xyz="0 0 0.001" rpy="0 0 0" />
+        </visual>
+        <collision>
+            <geometry>
+                <box size="0.016 0.020 0.002" />
+            </geometry>
+            <origin xyz="0 0 0.001" rpy="0 0 0" />
+        </collision>
+    </link>
+
+    <joint name="imu_sensor_joint" type="fixed">
+        <parent link="base_link" />
+        <child link="imu_sensor_link" />
+        <origin xyz="0 0 0.15" rpy="0 0 0" />
+    </joint>
+
+</robot>
