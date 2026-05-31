@@ -85,7 +85,7 @@ def generate_launch_description():
                 package="controller_manager",
                 executable="spawner",
                 arguments=[
-                    "bumperbot_controller", 
+                    "bot_controller", 
                     "--controller-manager", 
                     "/controller_manager"
                 ]
@@ -104,7 +104,7 @@ def generate_launch_description():
             Node(
                 package="tf2_ros",
                 executable="static_transform_publisher",
-                arguments=["--x", "0", "--y", "0","--z", "0.103",
+                arguments=["--x", "0", "--y", "0","--z", "0.2",
                         "--qx", "1", "--qy", "0", "--qz", "0", "--qw", "0",
                         "--frame-id", "base_footprint_ekf",
                         "--child-frame-id", "imu_link_ekf"],
@@ -114,7 +114,7 @@ def generate_launch_description():
                 executable="ekf_node",
                 name="ekf_filter_node",
                 output="screen",
-                parameters=[os.path.join(get_package_share_directory("bot_localization"), "config", "ekf.yaml")],
+                parameters=[os.path.join(get_package_share_directory("bot_description"), "config", "ekf.yaml")],
             ),
             Node(
                 package="bot_localization",
