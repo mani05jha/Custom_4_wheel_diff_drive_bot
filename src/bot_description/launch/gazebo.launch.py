@@ -53,7 +53,7 @@ def generate_launch_description():
         package="ros_gz_sim",
         executable="create",
         output="screen",
-        arguments=["-topic", "robot_description", "-name", "robot"]
+        arguments=["-topic", "robot_description", "-name", "bot"]
     )
 
     gz_ros2_bridge = Node(
@@ -91,15 +91,18 @@ def generate_launch_description():
                 ]
             ),
             Node(
+                package="bot_state_controllers",
+                executable="noisy_controller"
+            ),
+            Node(
                 package="robot_state_publisher",
                 executable="robot_state_publisher",
                 parameters=[
-                    {"robot_description": robot_description}
+                    {
+                        "robot_description": robot_description,
+                        "use_sim_time": True
+                    }
                 ]
-            ),
-            Node(
-                package="bot_state_controllers",
-                executable="noisy_controller"
             ),
             Node(
                 package="tf2_ros",

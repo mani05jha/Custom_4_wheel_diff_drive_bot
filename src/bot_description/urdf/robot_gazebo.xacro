@@ -58,11 +58,11 @@
     </gazebo>
 
     <!-- IMU Sensor Gazebo -->
-     <gazebo reference="imu_sensor_link">
+     <gazebo reference="imu_link">
         <sensor name="imu" type="imu">
             <always_on>true</always_on>
             <update_rate>100</update_rate>
-            <gz_frame_id>imu_sensor_link</gz_frame_id>
+            <gz_frame_id>imu_link</gz_frame_id>
             <topic>imu</topic>
             <imu>
                 <angular_velocity>
@@ -85,7 +85,7 @@
                         </noise>
                     </z>
                 </angular_velocity>
-                <linear_velocity>
+                <linear_acceleration>
                     <x>
                         <noise type="gaussian">
                             <mean>0.0</mean>
@@ -104,7 +104,7 @@
                             <stddev>1.7e-2</stddev>
                         </noise>
                     </z>
-                </linear_velocity>
+                </linear_acceleration>
             </imu>
         </sensor>
      </gazebo>

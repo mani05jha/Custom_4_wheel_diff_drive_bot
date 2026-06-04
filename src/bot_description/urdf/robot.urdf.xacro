@@ -187,7 +187,7 @@
 
     <!-- IMU Sensor -->
 
-    <link name="imu_sensor_link">
+    <link name="imu_link">
         <inertial>
             <mass value="0.01" />
             <origin xyz="0 0 0" rpy="0 0 0" />
@@ -209,9 +209,9 @@
         </collision>
     </link>
 
-    <joint name="imu_sensor_joint" type="fixed">
+    <joint name="imu_joint" type="fixed">
         <parent link="base_link" />
-        <child link="imu_sensor_link" />
+        <child link="imu_link" />
         <origin xyz="0 0 0.15" rpy="0 0 0" />
     </joint>
 

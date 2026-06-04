@@ -16,8 +16,8 @@ class NoisyController(Node):
         self.declare_parameter("wheel_radius", 0.05)
         self.declare_parameter("wheel_seperation", 0.36)
 
-        self.wheel_radius_noisy_ = self.get_parameter("wheel_radius").get_parameter_value().double_value + 0.005
-        self.wheel_seperation_noisy_ = self.get_parameter("wheel_seperation").get_parameter_value().double_value + 0.02
+        self.wheel_radius_noisy_ = self.get_parameter("wheel_radius").get_parameter_value().double_value + 0.0075
+        self.wheel_seperation_noisy_ = self.get_parameter("wheel_seperation").get_parameter_value().double_value + 0.043
 
         self.get_logger().info(f"Using wheel radius {self.wheel_radius_noisy_}")
         self.get_logger().info(f"Using wheel seperation {self.wheel_seperation_noisy_}")
